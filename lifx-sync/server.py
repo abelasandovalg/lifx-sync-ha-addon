@@ -138,11 +138,6 @@ def worker_loop() -> None:
         # so lights restore to their previous state rather than defaulting to
         # warm white. Falls back gracefully if HA is unreachable.
         hsbk_map = None
-        if target_power == POWER_ON:
-            try:
-                hsbk_map = fetch_group_hsbk(lights_data, job.label)
-            except Exception:
-                pass  # non-fatal — run_sync falls back to ON_HSBK
 
         with _run_lock:
             all_ok, results = run_sync(
