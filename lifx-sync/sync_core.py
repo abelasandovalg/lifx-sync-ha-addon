@@ -320,7 +320,7 @@ def run_sync(
         abort = threading.Event()
 
     source_id = random.randrange(2, 1 << 32)
-    power_on = target_power == 65535
+    power_on = False  # type 101 is a read, so use LightSetPower for ON too
 
     # For power-on, use LightSetState (type 101) which carries color+power
     # atomically in one packet — no flash read on the bulb side, so all bulbs
