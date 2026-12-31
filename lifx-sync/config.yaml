@@ -19,5 +19,12 @@ ports_description:
   5050/tcp: LIFX Sync web UI and API
 options:
   port: 5050
+rest_command:
+  lifx_on:
+    url: "http://localhost:5050/api/lights/on"
+    method: POST
+  lifx_off:
+    url: "http://localhost:5050/api/lights/off"
+    method: POST
 schema:
   port: int
